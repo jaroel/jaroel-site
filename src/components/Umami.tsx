@@ -6,7 +6,7 @@ export default function Umami() {
   return (
     <>
       <Script
-        src="/umami/script.js"
+        src="/p/25a9dba42e0f/t.js"
         defer
         data-website-id={WEBSITE_ID}
         data-domains="www.jaroel.nl"
@@ -15,7 +15,7 @@ export default function Umami() {
         data-exclude-hash="true"
       />
       {import.meta.env.PROD && (
-        <Script src="/umami/recorder.js" defer data-website-id={WEBSITE_ID} />
+        <Script src="/p/25a9dba42e0f/r.js" defer data-website-id={WEBSITE_ID} />
       )}
     </>
   );
