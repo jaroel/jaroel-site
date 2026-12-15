@@ -22,12 +22,14 @@ export default function App() {
             content="jaroel.nl - web things and that kind of stuff"
           />
           <CounterContext value={counter}>
-            <Nav />
-            <Loading fallback={<main>Loading…</main>}>
-              <Errored fallback={() => <main>Something went wrong.</main>}>
-                {props.children}
-              </Errored>
-            </Loading>
+            <div class="contents">
+              <Nav />
+              <Loading fallback={<main>Loading…</main>}>
+                <Errored fallback={() => <main>Something went wrong.</main>}>
+                  {props.children}
+                </Errored>
+              </Loading>
+            </div>
           </CounterContext>
         </>
       )}
