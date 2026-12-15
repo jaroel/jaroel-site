@@ -11,11 +11,11 @@ Use Bun (repo has `bun.lock`).
 bun install
 bun run dev          # Vite dev server; use the URL it prints
 bun run build        # Nitro production build into .output/
-bun run serve        # Bun prod server (.output/server/index.mjs); build first
+bun run start        # Bun prod server (.output/server/index.mjs); build first
 bun run test --run   # Vitest suite, <1s
 bun run lint         # oxlint
 bun run typecheck    # bundle-wide type check (bun check)
-bun run fmt          # oxfmt
+bun run format       # oxfmt
 ```
 
 ## Layout

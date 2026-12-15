@@ -1,19 +1,18 @@
 # Build on the native build platform ($BUILDPLATFORM), ship for the target
-# platform ($TARGETPLATFORM). Vite 8.4+ inlines a SIMD build of es-module-lexer
-# for the import-analysis plugin, and Bun's JSC runtime does not enable WASM
-# SIMD under emulated linux/amd64, so `vite build` fails there with
-# "wasm-simd is not enabled". The build output (JS/CSS/HTML) is architecture
-# independent, so only the Bun binary has to match the target.
+# platform ($TARGETPLATFORM). Vite 8's import-analysis wasm needs WASM SIMD,
+# which Bun's JSC runtime does not enable under emulated linux/amd64 (OrbStack
+# "VirtualApple"), so `vite build` fails there. The build output (JS/CSS/HTML)
+# is architecture independent, so only the Bun binary has to match the target.
 FROM --platform=$BUILDPLATFORM oven/bun:1 AS builder
 WORKDIR /app/
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . /app/
+ENV NODE_ENV=production
+RUN bun run build
 RUN bun run lint
 RUN bun run typecheck
 RUN bun run test --run
-ENV NODE_ENV=production
-RUN bun run build
 
 # Target-architecture Bun for the runtime image (FROM defaults to the target
 # platform, unlike the builder above).

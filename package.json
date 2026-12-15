@@ -2,16 +2,16 @@
   "name": "jaroel-site",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "bun --bun vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "serve": "bun --bun ./.output/server/index.mjs",
+    "start": "bun --bun .output/server/index.mjs",
+    "preview": "bun --bun vite preview",
     "test": "vitest",
     "typecheck": "bun check --no-script",
-    "lint": "oxlint src server",
-    "lint:fix": "oxlint --fix src server",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "lint": "oxlint src server vite.config.ts",
+    "lint:fix": "oxlint --fix src server vite.config.ts",
+    "format": "oxfmt src server vite.config.ts",
+    "format:check": "oxfmt --check src server vite.config.ts"
   },
   "dependencies": {
     "@responsive-image/solid": "^2.1.1",
