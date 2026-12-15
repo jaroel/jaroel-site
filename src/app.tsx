@@ -4,7 +4,6 @@ import { createRouter } from "@solidjs/router";
 import { fileRoutes } from "@solidjs/router/fs";
 import { Errored, Loading } from "solid-js";
 import Nav from "~/components/Nav";
-import Umami from "~/components/Umami";
 import { CounterContext, createCounter } from "~/counter-state";
 import "./app.css";
 
@@ -18,7 +17,6 @@ export default function App() {
       {(props) => (
         <>
           <Title>jaroel.nl</Title>
-          <Umami />
           <Meta
             name="description"
             content="jaroel.nl - web things and that kind of stuff"
