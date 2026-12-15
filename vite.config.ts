@@ -1,9 +1,10 @@
-import { defineConfig } from "vite";
 import { fileRoutes } from "filesystem-routing/vite";
 import solid from "@solidjs/vite-plugin";
+import { nitro } from "nitro/vite";
 import { responsiveImage } from "@responsive-image/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [
@@ -15,6 +16,7 @@ export default defineConfig({
     tailwindcss(),
     fileRoutes(),
     responsiveImage(),
+    nitro({ serverEntry: false, preset: "bun", serverDir: "./server" }),
   ],
   resolve: {
     alias: {
@@ -24,5 +26,8 @@ export default defineConfig({
   build: {
     reportCompressedSize: false,
     target: "esnext",
+  },
+  test: {
+    environment: "happy-dom",
   },
 });

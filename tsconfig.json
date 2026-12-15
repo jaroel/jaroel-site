@@ -15,5 +15,7 @@
     "paths": {
       "~/*": ["./src/*"]
     }
-  }
+  },
+  "include": ["src", "server", "*.ts", "*.d.ts"],
+  "exclude": ["dist", ".output", "node_modules"]
 }
