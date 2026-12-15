@@ -13,9 +13,9 @@ docs and tutorials do not apply here.
 
 ## Fast verification
 
-- `bun run test --run` — full suite, 8 tests, under a second.
+- `bun run test --run` — full suite, 17 tests, under a second.
 - `bun run typecheck` — Bun's native type check (`bun check --no-script`).
-- `bun run build`, then `PORT=3123 bun run serve`.
+- `bun run build` (Nitro outputs to `.output/`), then `PORT=3123 bun run serve`.
 - 404 check: `curl -s -o /dev/null -w '%{http_code}\n' localhost:3123/nope`
   should print `404`.
 
@@ -42,19 +42,25 @@ Grep the `.d.ts` files first. Only read `dist/*.js` when types are missing.
 
 ## Gotchas
 
-- `dist/server/server.js` is the built request handler, not a server. Never
-  run it directly. Start `server.bun.ts` with `bun run serve`.
-- `bun run serve` needs a prior `bun run build`; it serves `dist/client` and
-  `dist/server`.
+- `nitro/vite` wraps Solid's SSR handler and builds a standalone `.output/`
+  server (Bun preset) with `.output/server/index.mjs` and `.output/public`.
+  Run it with `bun run serve`; do not run `dist/server/server.js` directly.
+- `bun run serve` needs a prior `bun run build`. Keep `dist` out of the
+  production image; only `.output` is copied.
 - Dev port is whatever Vite prints. Do not assume 3000 or 5173.
 - 404 status comes from `export const route = { preload: () => httpStatus(404) }`
   in `src/routes/[...404].tsx`, imported from `@solidjs/web`.
-- Deploy bundles `server.bun.ts` to `dist/server.bun.js`, which the image
-  runs as `/app/server.bun.js`. The Docker builder stage runs on
-  `$BUILDPLATFORM` (native) and only the Bun binary comes from the target
-  platform: Vite 8.4+ inlines a SIMD build of es-module-lexer for the
-  import-analysis plugin, and Bun/JSC does not enable WASM SIMD under emulated
-  `linux/amd64`, so a target-platform builder fails `vite build` with
+- Umami pageview tracking lives in `server/plugins/site.ts` as a Nitro
+  response hook, enabled in production builds only. `serverDir: "./server"` in
+  `vite.config.ts` auto-registers it. Vitest config lives in `vite.config.ts`
+  with the Nitro plugin loaded so plugin tests can use the `nitro` environment.
+- The Docker runtime image contains only Bun and `.output/`. Docker copies
+  `package.json` + `bun.lock` and runs `bun install` before copying the source,
+  so the dependency layer stays cached across source edits. The Docker builder
+  stage runs on `$BUILDPLATFORM` (native) and only the Bun binary comes from
+  the target platform: Vite 8.4+ inlines a SIMD build of es-module-lexer for
+  the import-analysis plugin, and Bun/JSC does not enable WASM SIMD under
+  emulated `linux/amd64`, so a target-platform builder fails `vite build` with
   `wasm-simd is not enabled`. Build output is arch independent.
 
 Keep this file current when the stack, scripts, or layout change.
