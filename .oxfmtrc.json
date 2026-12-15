@@ -4,5 +4,5 @@
   "sortTailwindcss": {
     "stylesheet": "./src/app.css"
   },
-  "ignorePatterns": ["dist/**"]
+  "ignorePatterns": ["dist", ".output", "node_modules", "public", "file-routes.d.ts"]
 }

@@ -1,5 +1,6 @@
 {
   "name": "jaroel-site",
+  "version": "0.1",
   "type": "module",
   "scripts": {
     "dev": "bun --bun vite",
@@ -11,34 +12,36 @@
     "lint": "oxlint src server vite.config.ts",
     "lint:fix": "oxlint --fix src server vite.config.ts",
     "format": "oxfmt src server vite.config.ts",
-    "format:check": "oxfmt --check src server vite.config.ts"
+    "format:check": "oxfmt --check src server vite.config.ts",
+    "check": "bun run lint && bun run typecheck && bun run format:check && bun run test --run && bun run build"
   },
   "dependencies": {
-    "@responsive-image/solid": "^2.1.1",
     "@solidjs/meta": "2.0.0",
     "@solidjs/router": "2.0.1",
-    "@solidjs/vite-plugin": "3.0.1",
-    "@solidjs/web": "2.0.3",
-    "solid-js": "2.0.3"
+    "solid-js": "2.0.5"
   },
   "devDependencies": {
     "@responsive-image/core": "^2.1.1",
+    "@responsive-image/solid": "^2.1.1",
     "@responsive-image/vite-plugin": "^3.0.1",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.5",
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "^1.4.5",
-    "eslint-plugin-solid": "^0.20.1",
+    "eslint-plugin-solid": "0.20.1",
     "filesystem-routing": "0.5.0",
     "happy-dom": "^21.0.4",
     "nitro": "^3.0.261211-rc",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "^1.98.0",
     "oxlint-tailwindcss": "^1.17.3",
     "tailwindcss": "^4.3.5",
-    "tsrs": "7.1.0-beta.tsrs4",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "tsrs": "7.1.0-rc.4",
+    "vite": "8",
+    "vitest": "5.1.2"
   },
   "engines": {
     "bun": ">=1.4.4"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }
