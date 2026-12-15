@@ -11,7 +11,7 @@ test("adds the Umami tracker in non-production builds", () => {
 
   const scripts = [...document.head.querySelectorAll("script")];
   const tracker = scripts.find(
-    (script) => script.src === "https://umami.jaroel.nl/script.js",
+    (script) => script.getAttribute("src") === "/umami/script.js",
   );
 
   expect(tracker).toBeDefined();
@@ -24,7 +24,7 @@ test("adds the Umami tracker in non-production builds", () => {
   expect(tracker?.getAttribute("data-exclude-search")).toBeNull();
   expect(
     scripts.find(
-      (script) => script.src === "https://umami.jaroel.nl/recorder.js",
+      (script) => script.getAttribute("src") === "/umami/recorder.js",
     ),
   ).toBeUndefined();
 });
