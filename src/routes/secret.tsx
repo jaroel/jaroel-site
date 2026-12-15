@@ -7,7 +7,7 @@ export default function Secret() {
   const [password, setPassword] = createSignal("");
 
   return (
-    <main class="mx-auto p-4 text-center text-gray-700">
+    <main class="mx-auto p-4 text-center">
       <Title>Say, here's an interesting one:</Title>
       <Meta name="description" content="A hidden page on jaroel.nl." />
       <h1 class="my-16 text-6xl font-thin text-sky-700 uppercase">
@@ -21,12 +21,12 @@ export default function Secret() {
         onInput={(e) => {
           setPassword(e.currentTarget.value);
         }}
-        class="border"
+        class="rounded border border-gray-400 px-3 py-2 focus:border-sky-700"
         type="password"
       />
 
       <p class="my-8">
-        <a href="/" class="text-sky-600 hover:underline">
+        <a href="/" class="text-sky-700 hover:underline">
           Home
         </a>
         {" - "}
@@ -36,7 +36,7 @@ export default function Secret() {
       <Show when={password().trim() === "Ken sent me."}>
         <ResponsiveImage
           src={egg02}
-          class="mx-auto h-auto w-full max-w-[800px]"
+          class="mx-auto w-full max-w-[800px]"
           alt="A screenshot with text 'Perhaps you need to purchase a copy of Leisure Suit Larry'"
         />
       </Show>

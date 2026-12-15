@@ -8,13 +8,13 @@ export const route = {
 
 export default function NotFound() {
   return (
-    <main class="mx-auto p-4 text-center text-gray-700">
+    <main class="mx-auto p-4 text-center">
       <Title>Not Found - jaroel.nl</Title>
       <h1 class="my-16 text-6xl font-thin text-sky-700 uppercase">Not Found</h1>
       <p class="mt-8">Welcome to the lost-and-found section of the website.</p>
       <p>
         Currently we don't have the page you've requested, but we do have a nice{" "}
-        <a href="/" class="text-sky-600 hover:underline">
+        <a href="/" class="text-sky-700 hover:underline">
           home
         </a>{" "}
         page to offer.

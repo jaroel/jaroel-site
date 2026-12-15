@@ -4,7 +4,7 @@ export default function Resume() {
   const webYears = new Date().getFullYear() - 2004;
   const python_years = new Date().getFullYear() - 2008;
   return (
-    <main class="mx-auto flex flex-col items-center space-y-4 p-6 text-left text-gray-700 md:w-3xl">
+    <main class="mx-auto flex flex-col items-center gap-4 p-6 text-left md:w-3xl">
       <Title>Resumé - jaroel.nl</Title>
       <Meta
         name="description"
@@ -18,7 +18,7 @@ export default function Resume() {
         closed and open source web application development
       </p>
       <h2 class="text-2xl text-black">Skills</h2>
-      <table class="border-separate text-left">
+      <table class="border-separate border-spacing-x-4 border-spacing-y-1 text-left">
         <tbody>
           <tr class="align-text-top">
             <th scope="row">Web</th>
@@ -48,13 +48,13 @@ export default function Resume() {
           </tr>
         </tbody>
       </table>
-      <p class="text-gray-300">
+      <p class="text-gray-600">
         Able to step in into most web projects using mainstream software stacks.
       </p>
 
       <h2 class="text-2xl text-black">Project history</h2>
 
-      <table class="border-separate text-left">
+      <table class="border-separate border-spacing-x-4 border-spacing-y-1 text-left">
         <thead>
           <tr>
             <th scope="col">When</th>
@@ -209,7 +209,7 @@ export default function Resume() {
       </table>
 
       <h2 class="text-2xl text-black">Community work</h2>
-      <table class="border-separate text-left">
+      <table class="border-separate border-spacing-x-4 border-spacing-y-1 text-left">
         <tbody>
           <tr class="align-text-top">
             <th scope="row">2026</th>
@@ -273,7 +273,7 @@ export default function Resume() {
       </table>
 
       <h2 class="text-2xl text-black">Education</h2>
-      <table class="border-separate text-left">
+      <table class="border-separate border-spacing-x-4 border-spacing-y-1 text-left">
         <tbody>
           <tr class="align-text-top">
             <th scope="row">2013</th>

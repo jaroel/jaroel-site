@@ -2,7 +2,7 @@ import Counter from "~/components/Counter";
 
 export default function Home() {
   return (
-    <main class="mx-auto flex flex-col items-center space-y-8 p-4 text-center text-gray-700">
+    <main class="mx-auto flex flex-col items-center gap-8 p-4 text-center">
       <h1 class="mt-8 text-6xl font-thin text-sky-700 uppercase">
         Roel Bruggink
       </h1>
@@ -14,6 +14,7 @@ export default function Home() {
           <a
             href="https://github.com/jaroel"
             title="Roel Bruggink's Github profile"
+            class="hover:underline"
           >
             github.com
           </a>
@@ -23,23 +24,32 @@ export default function Home() {
           <a
             href="https://mastodon.nl/@jaroel"
             title="Roel Bruggink's Mastodon profile"
+            class="hover:underline"
           >
             mastodon.nl
           </a>
         </li>
         <li>
-          <a href="/resume" title="Roel Bruggink's Resumé">
+          <a
+            href="/resume"
+            title="Roel Bruggink's Resumé"
+            class="hover:underline"
+          >
             Resumé
           </a>
         </li>
         <li>
-          <a href="/" title="Roel Bruggink's website - you're on it.">
+          <a
+            href="/"
+            title="Roel Bruggink's website - you're on it."
+            class="hover:underline"
+          >
             Website
           </a>
         </li>
       </ul>
 
-      <table class="border-separate text-left">
+      <table class="border-separate border-spacing-x-4 border-spacing-y-1 text-left">
         <tbody>
           <tr>
             <th scope="row">IBAN</th>

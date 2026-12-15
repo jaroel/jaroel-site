@@ -20,7 +20,7 @@ export default function Counter() {
   return (
     <button
       type="button"
-      class="min-w-50 rounded-full border-2 border-gray-300 bg-gray-100 px-8 py-4 focus:border-gray-400 active:border-gray-400"
+      class="min-w-50 cursor-pointer rounded-full border-2 border-gray-300 bg-gray-100 px-8 py-4 focus:border-gray-500 active:border-gray-500"
       onClick={() => setCount((c) => c + 1)}
     >
       {messages[count()] ?? count()}
