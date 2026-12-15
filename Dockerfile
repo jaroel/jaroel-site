@@ -13,7 +13,6 @@ RUN bun run typecheck
 RUN bun run test --run
 ENV NODE_ENV=production
 RUN bun run build
-RUN bun build ./server.bun.ts --target=bun --outfile=./dist/server.bun.js
 
 # Target-architecture Bun for the runtime image (FROM defaults to the target
 # platform, unlike the builder above).
@@ -22,9 +21,8 @@ FROM oven/bun:1 AS bun-runtime
 FROM gcr.io/distroless/cc-debian13
 WORKDIR /app/
 COPY --from=bun-runtime /usr/local/bin/bun /usr/local/bin/bun
-COPY --from=builder /app/dist/server.bun.js /app/server.bun.js
-COPY --from=builder /app/dist/client /app/dist/client
+COPY --from=builder /app/.output /app/.output
 ENV NODE_ENV=production
 USER nonroot:nonroot
 ENTRYPOINT ["/usr/local/bin/bun"]
-CMD ["run", "/app/server.bun.js"]
+CMD ["run", "/app/.output/server/index.mjs"]
