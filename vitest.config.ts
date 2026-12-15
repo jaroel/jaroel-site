@@ -21,6 +21,14 @@ export default defineConfig({
   },
   test: {
     environment: "happy-dom",
+    environmentOptions: {
+      happyDOM: {
+        settings: {
+          // Head scripts (Umami) are not fetched in tests.
+          handleDisabledFileLoadingAsSuccess: true,
+        },
+      },
+    },
     // Bun's child_process has no channel.unref; the default forks pool dies.
     pool: "threads",
   },
