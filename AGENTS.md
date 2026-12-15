@@ -45,6 +45,8 @@ Grep the `.d.ts` files first. Only read `dist/*.js` when types are missing.
 - `nitro/vite` wraps Solid's SSR handler and builds a standalone `.output/`
   server (Bun preset) with `.output/server/index.mjs` and `.output/public`.
   Run it with `bun run serve`; do not run `dist/server/server.js` directly.
+- `prerender.routes` prerenders `/`, `/resume`, and `/secret` into
+  `.output/public`. Add new pages to this list explicitly.
 - `bun run serve` needs a prior `bun run build`. Keep `dist` out of the
   production image; only `.output` is copied.
 - Dev port is whatever Vite prints. Do not assume 3000 or 5173.

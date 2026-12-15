@@ -16,7 +16,12 @@ export default defineConfig({
     tailwindcss(),
     fileRoutes(),
     responsiveImage(),
-    nitro({ serverEntry: false, preset: "bun", serverDir: "./server" }),
+    nitro({
+      serverEntry: false,
+      preset: "bun",
+      serverDir: "./server",
+      prerender: { routes: ["/", "/resume", "/secret"] },
+    }),
   ],
   resolve: {
     alias: {
