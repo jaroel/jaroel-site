@@ -15,6 +15,9 @@ docs and tutorials do not apply here.
 
 - `bun run test --run` — full suite, 17 tests, under a second.
 - `bun run typecheck` — Bun's native type check (`bun check --no-script`).
+- `bun run lint` — `oxlint.config.ts` extends `oxlint-tailwindcss/config`
+  recommended rules (Tailwind entry point `src/app.css`) alongside
+  `eslint-plugin-solid`.
 - `bun run build` (Nitro outputs to `.output/`), then `PORT=3123 bun run start`.
 - 404 check: `curl -s -o /dev/null -w '%{http_code}\n' localhost:3123/nope`
   should print `404`.

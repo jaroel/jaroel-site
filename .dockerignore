@@ -3,7 +3,7 @@
 !bun.lock
 !tsconfig.json
 !vite.config.ts
-!.oxlintrc.json
+!oxlint.config.ts
 !src
 !src/**
 !server

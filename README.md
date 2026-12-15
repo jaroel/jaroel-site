@@ -28,6 +28,7 @@ bun run format       # oxfmt
 - `src/counter-state.ts` — counter signal + context; created per render in
   `app.tsx` so SSR requests never share it
 - `src/app.css` — Tailwind entry
+- `oxlint.config.ts` — oxlint config: Solid + Tailwind recommended rules
 - `vite.config.ts` — solid SSR + tailwind + fileRoutes + responsiveImage +
   Nitro plugins + Vitest config
 - `server/plugins/site.ts` — Nitro response hook for Umami pageview tracking

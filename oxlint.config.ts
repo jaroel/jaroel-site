@@ -1,21 +1,28 @@
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint", "import", "oxc", "typescript", "unicorn", "vitest"],
-  "options": {
-    "typeAware": true,
-    "typeCheck": true
+import { defineConfig } from "oxlint";
+import tailwindcss from "oxlint-tailwindcss/config";
+
+export default defineConfig({
+  plugins: ["eslint", "import", "oxc", "typescript", "unicorn", "vitest"],
+  options: {
+    typeAware: true,
+    typeCheck: true,
   },
-  "jsPlugins": ["eslint-plugin-solid"],
-  "env": {
-    "browser": true,
-    "es2026": true
+  jsPlugins: ["eslint-plugin-solid"],
+  env: {
+    browser: true,
+    es2026: true,
   },
-  "settings": {
-    "solid": {
-      "version": 2
-    }
+  extends: [tailwindcss()],
+  settings: {
+    solid: {
+      version: 2,
+    },
+    tailwindcss: {
+      entryPoint: "src/app.css",
+      variablePatterns: ["^(item|link)$"],
+    },
   },
-  "rules": {
+  rules: {
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": "error",
     "solid/components-return-once": "warn",
@@ -43,6 +50,6 @@
     "solid/require-async-server-function": "error",
     "solid/self-closing-comp": "warn",
     "solid/style-prop": "warn",
-    "solid/valid-use-server": "error"
-  }
-}
+    "solid/valid-use-server": "error",
+  },
+});
