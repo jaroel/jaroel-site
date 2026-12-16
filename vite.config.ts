@@ -33,6 +33,31 @@ export default defineConfig({
     reportCompressedSize: false,
     target: "esnext",
   },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            // Fold tiny shared modules into the common Solid chunk so pages
+            // preload one fewer JS file instead of 100-byte chunks.
+            codeSplitting: {
+              groups: [
+                {
+                  name: "web",
+                  test(id) {
+                    return (
+                      id.includes("/src/counter-state.ts") ||
+                      id.includes("@solidjs/meta")
+                    );
+                  },
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   test: {
     environment: "happy-dom",
   },

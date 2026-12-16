@@ -1,7 +1,7 @@
 import { Meta, Title } from "@solidjs/meta";
 import { createSignal, Show } from "solid-js";
 import { ResponsiveImage } from "@responsive-image/solid";
-import egg02 from "~/assets/egg02.png?w=400;800&responsive";
+import egg02 from "~/assets/egg02.jpg?w=400;800&responsive";
 
 export default function Secret() {
   const [unlocked, setUnlocked] = createSignal(false);
