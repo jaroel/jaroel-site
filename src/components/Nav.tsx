@@ -1,3 +1,4 @@
+import { useLocation } from "@solidjs/router";
 import { Show, useContext } from "solid-js";
 import { CounterContext } from "~/counter-state";
 
@@ -7,6 +8,7 @@ const link =
 
 export default function Nav() {
   const { count } = useContext(CounterContext);
+  const location = useLocation();
 
   return (
     <nav class="bg-sky-800">
@@ -16,7 +18,7 @@ export default function Nav() {
             Home
           </a>
         </li>
-        <Show when={count() === 6}>
+        <Show when={count() === 6 || location.pathname === "/secret"}>
           <li class={item}>
             <a href="/secret" class={link}>
               Secret!

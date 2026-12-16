@@ -27,3 +27,13 @@ test("home link is inactive on /secret", async () => {
   expect(link.hasAttribute("data-active")).toBe(false);
   expect(link.hasAttribute("aria-current")).toBe(false);
 });
+
+test("secret link is shown and active on /secret", async () => {
+  await renderAt("/secret");
+  const link = document.querySelector<HTMLAnchorElement>(
+    'nav a[href="/secret"]',
+  );
+  expect(link?.textContent).toBe("Secret!");
+  expect(link?.hasAttribute("data-active")).toBe(true);
+  expect(link?.getAttribute("aria-current")).toBe("page");
+});
