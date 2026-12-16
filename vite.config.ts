@@ -21,6 +21,7 @@ export default defineConfig({
       preset: "bun",
       serverDir: "./server",
       prerender: { routes: ["/", "/resume", "/secret"] },
+      compressPublicAssets: { gzip: true, brotli: true },
     }),
   ],
   resolve: {
