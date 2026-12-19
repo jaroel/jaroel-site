@@ -18,6 +18,7 @@ RUN case "$TARGETARCH" in \
       *) echo "unsupported TARGETARCH: $TARGETARCH" >&2; exit 1 ;; \
     esac \
  && bun run compile --target="$target"
+RUN bun run format:check
 RUN bun run lint
 RUN bun run typecheck
 RUN bun run test --run

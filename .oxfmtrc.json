@@ -1,8 +1,13 @@
 {
-  "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 80,
   "sortTailwindcss": {
     "stylesheet": "./src/app.css"
   },
-  "ignorePatterns": ["dist", ".output", "node_modules", "public", "file-routes.d.ts"]
+  "ignorePatterns": [
+    "dist",
+    ".output",
+    "node_modules",
+    "public",
+    "file-routes.d.ts"
+  ]
 }

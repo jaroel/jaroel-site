@@ -18,6 +18,8 @@ SolidStart docs and tutorials do not apply here.
 - `bun run lint` — `oxlint.config.ts` extends `oxlint-tailwindcss/config`
   recommended rules (Tailwind entry point `src/app.css`) alongside
   `eslint-plugin-solid`.
+- `bun run format:check` — `bun fmt` with Tailwind class sorting configured in
+  `.oxfmtrc.json` against `src/app.css`.
 - `bun run build` (Nitro outputs to `.output/`), `bun run compile`, then
   `PORT=3123 bun run start`.
 - 404 check: `curl -s -o /dev/null -w '%{http_code}\n' localhost:3123/nope`
@@ -76,6 +78,8 @@ Grep the `.d.ts` files first. Only read `dist/*.js` when types are missing.
   `$TARGETARCH`: Vite 8.4+ inlines a SIMD build of es-module-lexer for the
   import-analysis plugin, and Bun/JSC does not enable WASM SIMD under emulated
   `linux/amd64`, so a target-platform builder fails `vite build` with
-  `wasm-simd is not enabled`. Build output is arch independent.
+  `wasm-simd is not enabled`. Build output is arch independent. The builder
+  runs `bun run format:check`, so `.oxfmtrc.json` stays in the `.dockerignore`
+  allowlist.
 
 Keep this file current when the stack, scripts, or layout change.

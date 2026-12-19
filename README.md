@@ -16,7 +16,7 @@ bun run start        # compiled prod server; build + compile first
 bun run test --run   # Vitest suite, <1s
 bun run lint         # oxlint
 bun run typecheck    # bundle-wide type check (bun check)
-bun run format       # oxfmt
+bun run format       # bun fmt (Tailwind classes sorted)
 ```
 
 ## Layout
@@ -29,6 +29,7 @@ bun run format       # oxfmt
 - `src/counter-state.ts` — counter signal + context; created per render in
   `app.tsx` so SSR requests never share it
 - `src/app.css` — Tailwind entry
+- `.oxfmtrc.json` — `bun fmt` config: Tailwind class sorting from `src/app.css`
 - `oxlint.config.ts` — oxlint config: Solid + Tailwind recommended rules
 - `vite.config.ts` — solid SSR + tailwind + fileRoutes + responsiveImage +
   Nitro plugins + Vitest config
@@ -52,6 +53,7 @@ without a Bun runtime install.
 
 solid-start, vinxi, npm/yarn/pnpm, `app.config.*`, `tailwind.config.cjs`
 (Tailwind v4 config lives in CSS). Don't follow old SolidStart docs for this
-repo. Also keep `oxfmt`/`oxlint`/Vitest instead of `bun fmt`/`bun lint`/
-`bun test`: they cover Tailwind class sorting, Solid v2 + Tailwind lint rules,
-and the Vite JSX/virtual-module pipeline. `bun check` is used for typecheck.
+repo. Formatting uses `bun fmt` with Tailwind class sorting. Keep `oxlint`/
+Vitest instead of `bun lint`/`bun test`: they cover Solid v2 + Tailwind lint
+rules and the Vite JSX/virtual-module pipeline. `bun check` is used for
+typecheck.
