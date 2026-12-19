@@ -63,6 +63,10 @@ Grep the `.d.ts` files first. Only read `dist/*.js` when types are missing.
   `$TARGETARCH` (`amd64` → `bun-linux-x64`, `arm64` → `bun-linux-arm64`) and
   copies only `/app/server` into the distroless runtime image.
 - Dev port is whatever Vite prints. Do not assume 3000 or 5173.
+- `optimizeDeps.include` pre-bundles `@responsive-image/core`. Vite discovers it
+  only after the generated responsive-image module loads; without it, the first
+  dev start re-optimizes dependencies and invalidates devtools chunks already
+  sent to the browser.
 - 404 status comes from `export const route = { preload: () => httpStatus(404) }`
   in `src/routes/[...404].tsx`, imported from `@solidjs/web`.
 - Umami pageview tracking lives in `server/plugins/site.ts` as a Nitro
