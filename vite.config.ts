@@ -20,6 +20,7 @@ export default defineConfig({
       serverEntry: false,
       preset: "bun",
       serverDir: "./server",
+      serveStatic: "inline",
       prerender: { routes: ["/", "/resume", "/secret"] },
       compressPublicAssets: { gzip: true, brotli: true },
     }),
