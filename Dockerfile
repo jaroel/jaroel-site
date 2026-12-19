@@ -4,7 +4,7 @@
 # "VirtualApple"), so `vite build` fails there. The build output (JS/CSS/HTML)
 # is architecture independent, so only the compiled Bun executable has to match
 # the target.
-FROM --platform=$BUILDPLATFORM oven/bun:1 AS builder
+FROM --platform=$BUILDPLATFORM oven/bun:1.5.0 AS builder
 ARG TARGETARCH
 WORKDIR /app/
 COPY package.json bun.lock ./

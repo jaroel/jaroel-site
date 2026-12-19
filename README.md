@@ -5,7 +5,7 @@ file-based routes via `filesystem-routing`, Tailwind CSS v4, Bun.
 
 ## Commands
 
-Use Bun (repo has `bun.lock`).
+Use Bun >=1.5.0 (repo has `bun.lock`).
 
 ```bash
 bun install
@@ -44,8 +44,9 @@ bun run format       # oxfmt
 in the server bundle, so the compiled binary works standalone and static routes
 serve from memory. `bun run compile` uses Bun's experimental `--trim` to drop
 unused runtime APIs (134MB → ~73MB); smoke test routes after changing flags.
-Docker cross-compiles the executable for `linux/amd64` (or `arm64`) and runs it
-directly in distroless `cc-debian13` without a Bun runtime install.
+Docker pins builder image `oven/bun:1.5.0`, cross-compiles the executable for
+`linux/amd64` (or `arm64`), and runs it directly in distroless `cc-debian13`
+without a Bun runtime install.
 
 ## Not used
 

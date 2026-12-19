@@ -8,8 +8,8 @@ Repo: jaroel.nl personal site. Read `README.md` for layout and commands.
 Stack: SolidJS 2 stable (`2.0.0` for `solid-js`, `@solidjs/web`,
 `@solidjs/router`, `@solidjs/meta`, `@solidjs/vite-plugin`) + `@solidjs/vite-plugin`
 SSR (`start: true`),
-`filesystem-routing`, Tailwind v4, Bun. Migrated off solid-start; SolidStart
-docs and tutorials do not apply here.
+`filesystem-routing`, Tailwind v4, Bun >=1.5.0. Migrated off solid-start;
+SolidStart docs and tutorials do not apply here.
 
 ## Fast verification
 
@@ -71,7 +71,8 @@ Grep the `.d.ts` files first. Only read `dist/*.js` when types are missing.
   (the trimmed compiled executable); no Bun runtime is installed. Docker copies
   `package.json` + `bun.lock` and runs `bun install` before copying the source,
   so the dependency layer stays cached across source edits. The Docker builder
-  stage runs on `$BUILDPLATFORM` (native) and cross-compiles the executable for
+  uses `oven/bun:1.5.0`, runs on `$BUILDPLATFORM` (native), and cross-compiles
+  the executable for
   `$TARGETARCH`: Vite 8.4+ inlines a SIMD build of es-module-lexer for the
   import-analysis plugin, and Bun/JSC does not enable WASM SIMD under emulated
   `linux/amd64`, so a target-platform builder fails `vite build` with
