@@ -11,7 +11,7 @@ Use Bun >=1.5.0 (repo has `bun.lock`).
 bun install
 bun run dev          # Vite dev server; use the URL it prints
 bun run build        # Nitro production build into .output/
-bun run compile      # trimmed single executable (.output/server/jaroel-site, ~73MB)
+bun run compile      # trimmed single AOT executable (.output/server/jaroel-site, ~60MB)
 bun run start        # compiled prod server; build + compile first
 bun run test --run   # Vitest suite, <1s
 bun run lint         # oxlint
@@ -43,11 +43,14 @@ bun run format       # bun fmt (Tailwind classes sorted)
 
 `vite.config.ts` sets Nitro `serveStatic: "inline"`: public assets are embedded
 in the server bundle, so the compiled binary works standalone and static routes
-serve from memory. `bun run compile` uses Bun's experimental `--trim` to drop
-unused runtime APIs (134MB → ~73MB); smoke test routes after changing flags.
-Docker pins builder image `oven/bun:1.5.0`, cross-compiles the executable for
-`linux/amd64` (or `arm64`), and runs it directly in distroless `cc-debian13`
-without a Bun runtime install.
+serve from memory. `bun run compile` uses `bun compile` (experimental AOT) with
+`--trim` to drop unused runtime APIs (134MB → ~60MB); smoke test routes after
+changing flags. `--no-aot` falls back to the JIT bundle and supports
+`--target=bun-linux-x64` cross-compilation. Docker pins builder image
+`oven/bun:1.5.0`: Vite builds native on `$BUILDPLATFORM`, then a
+`$TARGETPLATFORM` stage AOT-compiles `.output/server/index.mjs` (emulated on
+arm64 Macs targeting amd64) and runs the standalone binary directly in distroless
+`cc-debian13` without a Bun runtime install.
 
 ## Not used
 

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "bun --bun vite",
     "build": "vite build",
-    "compile": "bun build --compile --trim --outfile .output/server/jaroel-site .output/server/index.mjs",
+    "compile": "bun compile --no-script --trim --outfile .output/server/jaroel-site .output/server/index.mjs",
     "start": "./.output/server/jaroel-site",
     "preview": "bun --bun vite preview",
     "test": "vitest",
