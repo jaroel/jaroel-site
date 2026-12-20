@@ -19,7 +19,7 @@
   "dependencies": {
     "@solidjs/meta": "2.0.0",
     "@solidjs/router": "2.0.1",
-    "solid-js": "2.0.5"
+    "solid-js": "2.0.6"
   },
   "devDependencies": {
     "@responsive-image/core": "^2.1.1",
@@ -27,7 +27,7 @@
     "@responsive-image/vite-plugin": "^3.0.1",
     "@solidjs/start-devtools": "^1.0.1",
     "@solidjs/vite-plugin": "3.0.1",
-    "@solidjs/web": "2.0.5",
+    "@solidjs/web": "2.0.6",
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "1.5.0",
     "eslint-plugin-solid": "0.20.1",
