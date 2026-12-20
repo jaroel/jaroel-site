@@ -5,7 +5,11 @@ const UMAMI_URL = process.env.UMAMI_URL ?? "http://umami:3000/api/send";
 const UMAMI_WEBSITE_ID = "0b36fb62-719b-4f65-8474-7101c71d0ea0";
 const UMAMI_HOSTNAME = "www.jaroel.nl";
 
-function shouldTrackPageview(req: Request, res: Response) {
+function shouldTrackPageview(
+  req: Request,
+  res: Response,
+  contentType: string | null,
+) {
   return (
     Boolean(req.headers.get("user-agent")) &&
     req.method === "GET" &&
@@ -14,7 +18,7 @@ function shouldTrackPageview(req: Request, res: Response) {
     // pageviews. Verify it still exists when upgrading Nitro.
     !req.headers.get("x-nitro-prerender") &&
     res.status === 200 &&
-    res.headers.get("content-type")?.includes("text/html") === true
+    contentType?.includes("text/html") === true
   );
 }
 
@@ -45,10 +49,14 @@ async function trackPageview(req: Request, pathname: string) {
   }).catch(() => {});
 }
 
-export function handleSiteResponse(res: Response, event: { req: Request }) {
-  if (!shouldTrackPageview(event.req, res)) return;
+export function handleSiteResponse(
+  res: Response,
+  event: { req: Request; url?: { pathname: string } },
+) {
+  const contentType = res.headers.get("content-type");
+  if (!shouldTrackPageview(event.req, res, contentType)) return;
 
-  const { pathname } = new URL(event.req.url);
+  const pathname = event.url?.pathname ?? new URL(event.req.url).pathname;
   void trackPageview(event.req, pathname);
 }
 
